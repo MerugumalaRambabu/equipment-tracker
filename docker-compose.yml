@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-for-real-use}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    volumes:
+      - data:/data
+volumes:
+  data:
